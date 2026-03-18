@@ -115,7 +115,7 @@ task-manager-app
 
 Clone the repository
 
-git clone https://github.com/DiptanshuVishwa/task-manager-app.git
+git clone https://github.com/DiptanshuVishwa/task-manager-advanced-api.git
 
 cd task-manager-app
 
@@ -180,6 +180,18 @@ DELETE /api/tasks/:id
 Delete task
 
 ---
+
+## API Documentation
+/api-docs
+
+## Roles
+- User
+- Admin
+
+## Scalability Notes
+- Can be split into microservices
+- Can add Redis caching
+- Can use load balancer
 
 ## 🛡 Security Practices
 
