@@ -86,7 +86,7 @@ Backend API:
 https://task-manager-backend-whwm.onrender.com
 
 GitHub Repository:
-https://github.com/DiptanshuVishwa/task-manager-app
+https://github.com/DiptanshuVishwa/task-manager-advanced-api
 
 
 ## 📁 Project Structure
