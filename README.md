@@ -1,100 +1,103 @@
-# Task Manager App
+# 🚀 Task Manager API (Advanced Backend Assignment)
 
-A full-stack **Task Management Application** built as part of a Full Stack Developer technical assessment.
-The app allows users to securely register, log in, and manage their own tasks with search, filtering, and pagination.
+A scalable **Task Management System** built with a focus on **backend architecture, security, and API design**.  
+This project demonstrates authentication, role-based access control, API versioning, validation, and documentation.
 
 ---
 
-## 🚀 Live Demo
+## 🌐 Live Links
 
-Frontend (Vercel)
-https://task-manager-app-one-snowy.vercel.app
+🔗 **Frontend (Vercel)**  
+https://task-manager-app-one-snowy.vercel.app  
 
-Backend API (Render)
-https://task-manager-backend-whwm.onrender.com
+🔗 **Backend API (Render)**  
+https://task-manager-backend-whwm.onrender.com  
 
-GitHub Repository
-https://github.com/DiptanshuVishwa/task-manager-app
+🔗 **GitHub Repository**  
+https://github.com/DiptanshuVishwa/task-manager-advanced-api  
+
+---
+
+## 📌 API Documentation
+
+👉 Swagger UI (Local)  
+http://localhost:5000/api-docs  
 
 ---
 
 ## 🧰 Tech Stack
 
-Frontend
+### Backend (Primary Focus)
+- Node.js  
+- Express.js  
+- MongoDB Atlas  
+- JWT Authentication  
+- bcrypt (password hashing)  
+- express-validator (input validation)  
+- Swagger (API documentation)  
 
-* React (Vite)
-* Axios
-* React Router
-* Tailwind CSS
-
-Backend
-
-* Node.js
-* Express.js
-* MongoDB Atlas
-* JWT Authentication
-* bcrypt password hashing
-
-Security
-
-* HTTP-only cookies
-* AES encryption for sensitive fields
-* Input validation
-* Protected routes
-
-Deployment
-
-* Frontend: Vercel
-* Backend: Render
-* Database: MongoDB Atlas
+### Frontend (Supportive UI)
+- React (Vite)  
+- Axios  
+- Tailwind CSS  
 
 ---
 
-## ✨ Features
+## ✨ Core Features
 
-Authentication
-
-* User registration
-* User login
-* JWT-based authentication
-* Secure HTTP-only cookies
-
-Task Management
-
-* Create tasks
-* View tasks
-* Delete tasks
-* Filter tasks by status
-* Search tasks by title
-* Pagination support
-
-Security
-
-* Password hashing using bcrypt
-* Encrypted task description using AES
-* Protected backend routes
-* Users can access only their own tasks
+### 🔐 Authentication & Authorization
+- User Registration & Login  
+- JWT-based authentication (HTTP-only cookies)  
+- Role-based access control (User / Admin)  
 
 ---
 
-## 🌐 Live Demo
+### 📦 Task Management (CRUD)
+- Create tasks  
+- View tasks (with pagination)  
+- Update tasks  
+- Delete tasks (**Admin-only**)  
+- Search tasks  
+- Filter by status  
 
-Frontend:
-https://task-manager-app-one-snowy.vercel.app
+---
 
-Backend API:
-https://task-manager-backend-whwm.onrender.com
+### 🛡 Security Practices
+- Password hashing using bcrypt  
+- Secure JWT handling via cookies  
+- Input validation using express-validator  
+- AES encryption for sensitive task data  
+- Protected routes (user-specific access)  
 
-GitHub Repository:
-https://github.com/DiptanshuVishwa/task-manager-advanced-api
+---
 
+### ⚙️ API Design
+- RESTful API structure  
+- Proper HTTP status codes  
+- Modular architecture (controllers, routes, middleware)  
+- API versioning implemented:
+
+```
+/api/v1/auth
+/api/v1/tasks
+```
+
+---
+
+### 📄 API Documentation
+- Swagger UI integration  
+- Interactive API testing  
+- Clear request/response structure  
+
+---
 
 ## 📁 Project Structure
 
 ```
-task-manager-app
+task-manager-advanced-api
 │
 ├── backend
+│   ├── config
 │   ├── controllers
 │   ├── middleware
 │   ├── models
@@ -111,112 +114,107 @@ task-manager-app
 └── README.md
 ```
 
+---
+
 ## ⚙️ Local Setup
 
-Clone the repository
+### 1️⃣ Clone Repository
 
+```
 git clone https://github.com/DiptanshuVishwa/task-manager-advanced-api.git
-
-cd task-manager-app
+cd task-manager-advanced-api
+```
 
 ---
 
-### Backend Setup
+### 2️⃣ Backend Setup
 
+```
 cd backend
-
 npm install
+```
 
 Create `.env` file:
 
+```
 PORT=5000
 MONGO_URI=your_mongodb_connection
 JWT_SECRET=your_jwt_secret
 AES_SECRET=your_encryption_key
+```
 
-Run server:
+Run backend:
 
+```
 npm run dev
+```
 
 ---
 
-### Frontend Setup
+### 3️⃣ Frontend Setup
 
+```
 cd frontend
-
 npm install
-
 npm run dev
+```
 
 ---
 
 ## 📡 API Endpoints
 
-Authentication
+### 🔐 Authentication
 
-POST /api/auth/register
-Register a new user
-
-POST /api/auth/login
-Login user and create authentication cookie
-
-POST /api/auth/logout
-Logout user
+```
+POST /api/v1/auth/register
+POST /api/v1/auth/login
+POST /api/v1/auth/logout
+```
 
 ---
 
-Tasks
+### 📦 Tasks
 
-GET /api/tasks
-Fetch user tasks with pagination
-
-POST /api/tasks
-Create new task
-
-PUT /api/tasks/:id
-Update task
-
-DELETE /api/tasks/:id
-Delete task
+```
+GET    /api/v1/tasks
+POST   /api/v1/tasks
+PUT    /api/v1/tasks/:id
+DELETE /api/v1/tasks/:id   (Admin only)
+```
 
 ---
 
-## API Documentation
-/api-docs
+## 👥 Roles
 
-## Roles
-- User
-- Admin
-
-## Scalability Notes
-- Can be split into microservices
-- Can add Redis caching
-- Can use load balancer
-
-## 🛡 Security Practices
-
-* Passwords stored using bcrypt hashing
-* Authentication using JWT
-* HTTP-only cookies to prevent XSS attacks
-* AES encryption for sensitive task data
-* Users can only access their own tasks
+- **User** → Can create, view, update their own tasks  
+- **Admin** → Can delete any task  
 
 ---
 
-## 📈 Future Improvements
+## 📈 Scalability Notes
 
-* Task editing functionality
-* Task completion toggle
-* Dark mode UI
-* Rate limiting
-* Refresh tokens for authentication
+- Can be extended into microservices architecture  
+- Redis can be added for caching  
+- Load balancing can be used for high traffic  
+- Logging (Winston/Morgan) can be integrated  
+- Docker can be used for containerized deployment  
+
+---
+
+## 🚀 Future Improvements
+
+- Refresh token implementation  
+- Rate limiting (API security)  
+- Task priority & deadlines  
+- File uploads (attachments)  
+- Real-time updates (WebSockets)  
 
 ---
 
 ## 👨‍💻 Author
 
-Diptanshu Vishwa
-Computer Science Student | Full-Stack Developer
+**Diptanshu Vishwa**  
+Full-Stack Developer | MERN Stack  
 
-GitHub:
-https://github.com/DiptanshuVishwa
+🔗 GitHub  
+https://github.com/DiptanshuVishwa  
